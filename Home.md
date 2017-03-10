@@ -63,4 +63,6 @@ cooler cload tabix \
   bins/${FROM_GENOME}.${BIN_SIZE}.bins \
   contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.sorted \
   coolers/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.cool
+
+cooler aggregate coolers/hg19.hg19.64.100M.cool
 ```
