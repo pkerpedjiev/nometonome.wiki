@@ -13,7 +13,11 @@ READ_LENGTH=64
 FILEID=${FROM_GENOME}_${TO_GENOME}.read_length_${READ_LENGTH}.reads_${NUM_READS}.dups_${NUM_DUPS}
 echo "$(date) Started ${FILEID}.contacts.genome" >> status
 
-zcat ~/data/genomes/${FROM_GENOME}.fa.gz | python scripts/generate_reads.py --read-length ${READ_LENGTH} --num-reads ${NUM_READS}  - > data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq
+zcat ~/data/genomes/${FROM_GENOME}.fa.gz \
+   | python scripts/generate_reads.py \
+   --read-length ${READ_LENGTH} \
+   --num-reads ${NUM_READS}  - \
+   | gzip > data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz
 echo "$(date) Intermediate... generated reads ${FILEID}.contacts.genome" >> status
 
 bwa aln ~/data/genomes/${TO_GENOME}.fa.gz data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq | bwa samse -n ${NUM_DUPS} ~/data/genomes/${TO_GENOME}.fa.gz - data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq > aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam
