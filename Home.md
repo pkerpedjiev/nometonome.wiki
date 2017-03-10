@@ -62,5 +62,5 @@ cooler csort -c1 1 -p1 2 -s1 3 \
 cooler cload tabix \
   bins/${FROM_GENOME}.${BIN_SIZE}.bins \
   contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.sorted \
-  coolers/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.sorted
+  coolers/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.cool
 ```
