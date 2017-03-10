@@ -20,10 +20,20 @@ zcat ~/data/genomes/${FROM_GENOME}.fa.gz \
    | gzip > data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz
 echo "$(date) Intermediate... generated reads ${FILEID}.contacts.genome" >> status
 
-bwa aln ~/data/genomes/${TO_GENOME}.fa.gz data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq | bwa samse -n ${NUM_DUPS} ~/data/genomes/${TO_GENOME}.fa.gz - data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq > aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam
+bwa aln ~/data/genomes/${TO_GENOME}.fa.gz \
+    data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz \
+    | bwa samse -n ${NUM_DUPS} ~/data/genomes/${FROM_GENOME}.${TO_GENOME}.fa.gz - \
+    data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz \
+    > aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam
+
+
 echo "$(date) Intermediate... aligned reads ${FILEID}.contacts.genome" >> status
 
-cat aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam | python scripts/parse_sam.py - ${FROM_GENOME} ${TO_GENOME} > contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts
+cat aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam \
+    | python scripts/parse_sam.py - \
+    ${FROM_GENOME} ${TO_GENOME} \
+    > contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts
+
 echo "$(date) Intermediate... parsed SAM ${FILEID}.contacts.genome" >> status
 ```
 
