@@ -20,9 +20,9 @@ zcat ~/data/genomes/${FROM_GENOME}.fa.gz \
    | gzip > data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz
 echo "$(date) Intermediate... generated reads ${FILEID}.contacts.genome" >> status
 
-bwa aln ~/data/genomes/${TO_GENOME}.fa.gz \
+bwa aln -t 4 ~/data/genomes/${TO_GENOME}.fa.gz \
     data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz \
-    | bwa samse -n ${NUM_DUPS} ~/data/genomes/${FROM_GENOME}.${TO_GENOME}.fa.gz - \
+    | bwa samse -n ${NUM_DUPS} ~/data/genomes/${FROM_GENOME}.fa.gz - \
     data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz \
     > aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam
 
