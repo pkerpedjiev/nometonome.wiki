@@ -24,15 +24,9 @@ bwa aln -t 4 ~/data/genomes/${TO_GENOME}.fa.gz \
     data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz \
     | bwa samse -n ${NUM_DUPS} ~/data/genomes/${FROM_GENOME}.fa.gz - \
     data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz \
-    > aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam
-
-
-echo "$(date) Intermediate... aligned reads ${FILEID}.contacts.genome" >> status
-
-cat aligned/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.sam \
     | python scripts/parse_sam.py - \
     ${FROM_GENOME} ${TO_GENOME} \
-    > contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts
+    | gzip > contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.gz
 
 echo "$(date) Intermediate... parsed SAM ${FILEID}.contacts.genome" >> status
 ```
