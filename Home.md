@@ -61,10 +61,10 @@ cooler makebins \
   ~/projects/negspy/negspy/data/${FROM_GENOME}/chromInfo.txt \
   ${BIN_SIZE} -o bins/${FROM_GENOME}.${BIN_SIZE}.bins
 
-cooler csort -c1 1 -p1 2 -s1 3 \
+cooler csort --nproc 4 -c1 1 -p1 2 -s1 3 \
   -c2 4 -p2 5 -s2 6 \
   ~/projects/negspy/negspy/data/${FROM_GENOME}/chromInfo.txt \
-  contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts \
+  contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.gz \
   -o contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.sorted
 
 cooler cload tabix \
