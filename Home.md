@@ -29,33 +29,8 @@ bwa aln -t 4 ~/data/genomes/${TO_GENOME}.fa.gz \
     | gzip > contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.gz
 
 echo "$(date) Intermediate... parsed SAM ${FILEID}.contacts.genome" >> status
-```
 
-Experimental z-index based storage
-
-```
-/usr/bin/time python scripts/contacts_to_z_index.py contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts ${FROM_GENOME} ${TO_GENOME} | sort -nk1 > zindexed/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.sorted.zindexed
-
-
-head -n 20 zindexed/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.sorted.zindexed |    /usr/bin/time python scripts/z_index_to_aggregated_hdf5.py - ${FROM_GENOME} ${TO_GENOME}
-/usr/bin/time python scripts/z_index_to_aggregated_hdf5.py zindexed/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.sorted.zindexed ${FROM_GENOME} ${TO_GENOME}
-
-cat contacts/${BASE_NAME}.${READ_LENGTH}.${NUM_READS}.contacts | chr_pos_to_genome_pos.py -e 5 -a ${BASE_NAME} | sort -k1,1n -k2,2n > contacts/${BASE_NAME}.${READ_LENGTH}.${NUM_READS}.contacts.genome
-echo "$(date) Intermediate... converted SAM ${FILEID}.contacts.genome" >> status
-
-```
-
-Creating a cooler:
-
-```
-ASSEMBLY=hg19
-
-NUM_READS=1000
-READ_LENGTH=64
-
-BIN_SIZE=256
-
-workon env2
+workon py3
 
 cooler makebins \
   ~/projects/negspy/negspy/data/${FROM_GENOME}/chromInfo.txt \
@@ -72,5 +47,21 @@ cooler cload tabix \
   contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts.sorted \
   coolers/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.cool
 
-cooler aggregate coolers/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.cool
+cooler coarsegrain coolers/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.cool
+```
+
+```
+
+Experimental z-index based storage
+
+```
+/usr/bin/time python scripts/contacts_to_z_index.py contacts/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.contacts ${FROM_GENOME} ${TO_GENOME} | sort -nk1 > zindexed/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.sorted.zindexed
+
+
+head -n 20 zindexed/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.sorted.zindexed |    /usr/bin/time python scripts/z_index_to_aggregated_hdf5.py - ${FROM_GENOME} ${TO_GENOME}
+/usr/bin/time python scripts/z_index_to_aggregated_hdf5.py zindexed/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.sorted.zindexed ${FROM_GENOME} ${TO_GENOME}
+
+cat contacts/${BASE_NAME}.${READ_LENGTH}.${NUM_READS}.contacts | chr_pos_to_genome_pos.py -e 5 -a ${BASE_NAME} | sort -k1,1n -k2,2n > contacts/${BASE_NAME}.${READ_LENGTH}.${NUM_READS}.contacts.genome
+echo "$(date) Intermediate... converted SAM ${FILEID}.contacts.genome" >> status
+
 ```
