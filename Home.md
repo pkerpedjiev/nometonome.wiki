@@ -17,7 +17,7 @@ zcat ~/data/genomes/${FROM_GENOME}.fa.gz \
    | python scripts/generate_reads.py \
    --read-length ${READ_LENGTH} \
    --num-reads ${NUM_READS}  - \
-   | gzip > data/${FROM_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz
+   | gzip > data/${FROM_GENOME}.${TO_GENOME}.${READ_LENGTH}.${NUM_READS}.fastq.gz
 echo "$(date) Intermediate... generated reads ${FILEID}.contacts.genome" >> status
 
 bwa aln -t 4 ~/data/genomes/${TO_GENOME}.fa.gz \
